@@ -24,8 +24,34 @@ Inside the access token, the API stores identifying information for the user. Th
 
 Here is a diagram of the interaction between client and API to generate an access token:
 
+![Interaction between client and API to generate an access token](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/access-token-flow.drawio-04b00f108bf34d9f49c8f96c069a2f8b.png)
 
 
 
+# An example of using access tokens
+For example, let's say you want to make an API that has an endpoint /my-info. This endpoint should send the client information about the currently logged-in user.
 
+Let's imagine that the client is a website. In the website, there is a button, "See my info", which when clicked sends a request to the API's /my-info endpoint to get the logged-in user's information.
+
+# Clicking the button without logging in
+If the user navigates to the website and clicks the "See my info" button, the website will send a request to the API. Because the user hasn't logged in yet, the website doesn't have an access token generated for this user.
+
+Therefore, the API responds with an "authentication error".
+
+The website receives the authentication error and that tells it that the user hasn't logged in. So the website can show the user a log-in form, for the user to enter their username and password.
+
+When the user enters their username and password, the website will send a request to the API's /login endpoint. The API then responds with the access token. The website stores the access token for use later.
+
+If the user clicks the "See my info" button again, now the website will include the access token in the request.
+
+The server will then:
+
+See the access token.
+Decode it.
+Look at what user the access token was generated for.
+Load that user's information from the database.
+Respond with that user's information.
+The website receives the user's information, and can display it.
+
+This is why the user sees their own information, and not someone else's. The access token was generated after they logged in with their details, and the access token stores their user ID. The server will use that to retrieve the correct data.
 

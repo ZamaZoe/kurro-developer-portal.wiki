@@ -14,3 +14,5 @@ All API requests must be made over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Sec
 Related video: [Authentication](https://stripe.com/docs/videos/developer-foundations?video=authentication&lang=node).
 
 Was this section helpful?YesNo
+
+![access and refresh token](![access and refresh token.3](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/postman.3.png))

@@ -1,3 +1,9 @@
+* Create and retrieve information about stores.
+* Create, retrieve, search for, update, and delete items in those stores.
+* Create tags, link them to items, and search for them with specific tags.
+* Add user authentication to the client apps using the API. 
+
+
 ### Example Value:
 ``{``
   ``"name": "string",``

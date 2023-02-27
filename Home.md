@@ -37,3 +37,8 @@ class StoreList(MethodView):
  ```
 
 ## Hallo World!!
+
+ |Name | Desceiption| Required|
+ |:---:|:---:|:---:|
+ |stores| Store_name| required|
+ 

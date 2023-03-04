@@ -1,4 +1,61 @@
 # Getting Started 
+Stores
+GET /store/{store_id}
+Query parameters
+
+Name | Description
+-- | --
+store_id *integer(path) |  
+
+Response
+Code | Description | Links
+-- | -- | --
+200 | OK
+```json
+{
+  "items": [
+    {
+      "price": 0,
+      "name": "string",
+      "id": 0
+    }
+  ],
+  "tags": [
+    {
+      "name": "string",
+      "id": 0
+    }
+  ],
+  "name": "string",
+  "id": 0
+}
+```
+DELETE /store/{store_id}
+Path parameters
+
+Name | Description
+-- | --
+store_id *integer(path) |  
+
+Response 
+default errors
+```json
+{
+  "errors": {},
+  "message": "string",
+  "code": 0,
+  "status": "string"
+}
+```
+
+
+
+
+
+
+
+
+
 
 # Tags
 ## Query
@@ -288,3 +345,42 @@ Code | Description | Links
   "id": 0
 }
 ```
+
+GET /user/{user_id}
+
+parameters
+
+Name | Description
+-- | --
+user_id *integer(path) |
+
+Response
+
+Code | Description | Links
+-- | -- | --
+200 | OK
+
+```json
+{
+  "password": "string",
+  "username": "string",
+  "id": 0
+}
+```
+DELETE /user/{user_id}
+parameters
+
+Name | Description
+-- | --
+user_id *integer(path) |  
+
+Response
+default errors
+````json
+{
+  "errors": {},
+  "message": "string",
+  "code": 0,
+  "status": "string"
+}
+````

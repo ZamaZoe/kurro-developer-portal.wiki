@@ -600,4 +600,29 @@ next_page | integer
 }
 ```
 
+```json
+
+
+total | integer
+-- | --
+total_pages | integer
+first_page | integer
+last_page | integer
+page | integer
+previous_page | integer
+next_page | integer
+
+```
+
+
+
+total | integer
+-- | --
+total_pages | integer
+first_page | integer
+last_page | integer
+page | integer
+previous_page | integer
+next_page | integer
+
 

@@ -15,7 +15,7 @@
   ``],``
   ``"items": [``
     ``{``
-      ``"name": "string",``
+      ``"name": "string", ``
       ``"price": 0,``
       ``"id": 0``
     ``}``
@@ -35,4 +35,21 @@ id | integer | Required |  
 name | string | Required |  
 price | number | Required |  
 id | integer | Required |  
-****id**** | integer | Required | Store id
+****id**** | integer | Required | Store ID
+
+
+Kurro Stores REST API Headers
+
+
+The headers for the Kurro Stores REST API will depend on the type of request being made. Generally, the headers will include the following:
+
+• Content-Type: The type of content being sent in the request.
+
+• Authorization: The authentication credentials for the user making the request
+* Accept: The type of response expected from the server.
+
+• X-Requested-With: The type of request being made (e.g. XMLHttpRequest).
+
+• Cache-Control: The caching policy for the request.
+
+• User-Agent: The type of user agent

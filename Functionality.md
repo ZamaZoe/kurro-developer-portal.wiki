@@ -1,3 +1,10 @@
+# Introduction
+Kurro API enables developers to quickly and efficiently build powerful **store-related applications** using well-defined **resources** and **parameters**, providing an easy-to-use interface for performing all significant CRUD operations. It uses a simplified version of the Representational State Transfer ([REST](https://en.wikipedia.org/wiki/Representational_state_transfer)) architecture to allow for easy integration with other applications and services. Accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies, returns [JSON-encoded](http://www.json.org/) responses, and uses standard HTTP response codes.
+
+
+
+ API enables developers to quickly and efficiently build powerful store-related applications using well-defined resources and parameters, providing an easy-to-use interface for performing all significant CRUD operations, reading, updating, and deleting store resources
+
 * Create and retrieve information about stores.
 * Create, retrieve, search for, update, and delete items in those stores.
 * Create tags, link them to items, and search for them with specific tags.
@@ -53,3 +60,15 @@ The headers for the Kurro Stores REST API will depend on the type of request bei
 • Cache-Control: The caching policy for the request.
 
 • User-Agent: The type of user agent
+
+
+
+
+
+ Kurro Stores REST API
+Objects and Fields  Objects: 
+ 1. Customers: This object contains information about customers, such as name, address, email, phone number, and payment information.  
+2. Products: This object contains information about products, such as name, description, price, and availability. 
+
+ Kurro Stores REST API  Fields   1. Products: This field contains information about the products available in the store, such as product name, description, price, and availability.  2. Customers: This field contains information about the customers, such as name, address, contact details, and purchase history.  3
+

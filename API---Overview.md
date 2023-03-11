@@ -40,3 +40,14 @@ SQLAlchemy in REST API objects
 
 SQLAlchemy can be used to create objects that represent the data stored in a database. These objects can then be used to create a REST API that allows clients to interact with the data stored in the database. The objects can be used to create endpoints that allow clients to query the database,  create new records, update existing records, and delete records. The objects can also be used to create authentication and authorization mechanisms to ensure that only authorized users can access the data.
 
+
+
+# SQLAlchemy models  
+
+SQLAlchemy models are Python classes that are mapped to database tables. They are used to define the structure of the database and to interact with the database. They provide an object-oriented interface to the database, allowing developers to easily create, read, update, and delete data from the database  without having to write SQL queries.
+
+SQLAlchemy in REST API
+SQLAlchemy can be used to create a REST API by creating a database model and then using the SQLAlchemy ORM to create a web service that can be used to access and manipulate the data in the database. The web service can then be used to create a REST API that can be used to perform CRUD operations on the data in the database. The SQLAlchemy ORM can also be used to create a web service that can be used to query the database and return the results in a format that can be consumed by a client application.
+
+SQLAlchemy in REST API objects
+SQLAlchemy can be used to create objects that represent the data stored in a database. These objects can then be used to create a REST API that allows clients to interact with the data stored in the database. The objects can be used to create endpoints that allow clients to query the database, create new records, update existing records, and delete records. The objects can also be used to create authentication and authorization mechanisms to ensure that only authorized users can access the data.

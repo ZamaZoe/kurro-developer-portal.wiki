@@ -250,3 +250,113 @@ This will do a few things:
 
 Update your documentation to show what data and status code will be returned by the endpoint.
 Pass any data your endpoint returns through the marshmallow schema, casting data types and removing data that isn't in the schema.
+
+
+
+# Anatomy of a Flask route
+A Flask route is a way to associate a URL with a particular function in your Flask application. Here is an example of a Flask route:
+
+python
+Copy code
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+    return 'Hello, World!'
+In this example, we first create a Flask application instance using the Flask class, passing in the name of the application as a parameter. We then define a route using the @app.route() decorator. The decorator specifies the URL that this route will respond to - in this case, the root URL /.
+
+The hello_world function is associated with this route. When a user visits the URL associated with this route, Flask will call this function and return the value it returns to the user's browser. In this case, the function simply returns the string 'Hello, World!'.
+
+When you run this Flask application, it will start a web server listening on the default port (5000) and respond to requests to the root URL with the message "Hello, World!".
+
+Flask routes can also include variables, which are used to capture values from the URL. For example:
+
+python
+Copy code
+@app.route('/user/<username>')
+def show_user_profile(username):
+    return 'User %s' % username
+In this example, the username variable is included in the URL, and Flask will capture whatever value is passed in that position and pass it to the show_user_profile function as an argument. The function then returns a message that includes the username.
+
+Flask routes can also accept multiple variables, as well as optional variables. You can also specify HTTP methods (e.g. GET, POST, PUT, DELETE) that are allowed for each route. These are all powerful features that allow you to create flexible and dynamic web applications with Flask.
+
+
+# Flask API  fields type.
+
+The Flask API supports several different types of fields for creating custom APIs. These include:
+
+* String: A basic string field, which can be of any length.
+* Integer: An integer field, which stores numerical values.
+* Float: A floating point field, which stores decimal values.
+* Boolean: A boolean field, which stores True or False values.
+* DateTime: A field which stores date and time values.
+* List: A list field, which can contain multiple values.
+* Enum: An enumeration field, which stores specific values from a predefined list.
+* File: A file field, which stores binary data such as images and documents.
+* Object: An object field, which can store complex data structures. 
+* URL: A URL field, which can store URLs.
+
+
+# When we return a Python dictionary in a Flask route, Flask automatically turns it into JSON
+Yes, that's correct. When you return a Python dictionary in a Flask route, Flask automatically serializes it to JSON (JavaScript Object Notation) format and sets the response content type to "application/json".
+
+Here's an example of a Flask route that returns a Python dictionary:
+
+python
+Copy code
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route('/users')
+def get_users():
+    users = {'John': 25, 'Mary': 28, 'Peter': 32}
+    return jsonify(users)
+In this example, the get_users function returns a Python dictionary containing information about some users. When Flask receives this response, it checks the response content type and sees that it's "application/json". Flask then uses its built-in JSON encoder to serialize the dictionary to JSON and return it as the response body.
+
+The jsonify function used in this example is a Flask helper function that simplifies the process of returning JSON responses. It takes a Python object and returns a Flask response object that has the correct content type and serialized data.
+
+Returning JSON responses is a common practice in web development because JSON is a lightweight and widely supported data format that is easy to work with in both server-side and client-side code.
+
+# The Kurro API uses Marshmallow schemas (Python Marshmallow library) to define the fields of the data structure, validate, serialize, and deserialize data and generate documentation, ensuring that data sent to and from the server meets specific criteria. The schema maps each field of the data to a corresponding Python data type, and defines how the data should be converted between the two formats; for an example, maps incoming data from a request to a Python object and to convert Python objects to JSON or other formats for the response. 
+
+To map a marshmallow schema to a particular endpoint, you can use a web framework such as Flask or Django. In Flask, for example, you can create a route that accepts data from a request and validates it against a marshmallow schema. Here's an example:
+
+Regenerate response
+
+
+# Flask API  fields type.
+
+The Flask API supports several different types of fields for creating custom APIs. These include:
+
+* String: A basic string field, which can be of any length.
+* Integer: An integer field, which stores numerical values.
+* Float: A floating point field, which stores decimal values.
+* Boolean: A boolean field, which stores True or False values.
+* DateTime: A field which stores date and time values.
+* List: A list field, which can contain multiple values.
+* Enum: An enumeration field, which stores specific values from a predefined list.
+* File: A file field, which stores binary data such as images and documents.
+* Object: An object field, which can store complex data structures. 
+* URL: A URL field, which can store URLs.
+
+
+Flask REST API Primitive Fields
+
+Flask REST API primitive fields are specific data types that are used to store basic information. These fields are typically used to store basic information such as names, numbers, dates, and other simple types of data. Examples of primitive fields in Flask REST API include strings, integers, floats, booleans, and datetimes. Other types of fields, such as dictionaries and lists, may also be used to store more complex data. 
+
+Primitive fields are often used in REST APIs to create models and structures for storing data, as well as to create endpoints for users to interact with the API. Primitive fields are also used to define the types of data that can be used in requests and responses of the API. For example, a string field would be used to store a name, while an integer field would be used to store a number.
+
+When working with Flask REST API primitive fields, it is important to ensure that the correct types of data are used in requests and responses. If incorrect types of data are used, it can lead to errors and unexpected behaviors in the API. Additionally, it is important to validate user input to ensure that the data is valid and can be used by the API.
+
+Overall, Flask REST API primitive fields are a powerful and convenient way to store and manage basic data in a REST API. By understanding the types of fields and how they can be used, developers can create efficient and reliable APIs that can handle a range of requests and responses.
+
+References
+
+1. "Primitive Data Types in Python - DataCamp." DataCamp, datacamp.com/community/tutorials/data-types-in-python.
+2. "REST API Fundamental Concepts." StackOverflow, stackoverflow.com/questions/671118/what-exactly-is-restful-programming. 
+3. "Primitive Data Types in Flask REST API." DigitalOcean, digitalocean.com/community/tutorials/primitive-data-types-in-flask-rest-api.
+
+

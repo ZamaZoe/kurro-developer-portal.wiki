@@ -223,6 +223,62 @@ Overall, Flask-Smorest can be a useful tool for developers who want to quickly a
 
 
 
+# Flask-Smorest Idempotent Requests
+Idempotent requests are HTTP requests that can be safely repeated multiple times without changing the outcome of the operation. In other words, making the same request multiple times should produce the same result as making it just once. Examples of idempotent HTTP methods are GET, HEAD, PUT and DELETE.
+
+Flask-Smorest supports idempotent requests by default. This means that if you send the same idempotent request multiple times, the server will process it only once and return the same response each time.
+
+For example, if you send a GET request to retrieve a resource using Flask-Smorest, the server will return the same response each time you make the request. Similarly, if you send a PUT request to update a resource, the server will process it only once and return the same response each time you make the request.
+
+However, it's important to note that not all HTTP methods are idempotent. For example, POST requests are not idempotent because they create a new resource on the server each time they are sent. Therefore, you should be careful when using non-idempotent requests with Flask-Smorest and ensure that they are not repeated unintentionally.
 
 
+# Flask-smorest Metadata
+In Flask-Smorest, metadata refers to additional information that can be added to API resources to provide more context and information about the resources. This metadata can be used to provide documentation, specify validation rules, or describe relationships between resources.
+
+Some examples of metadata that can be added to resources using Flask-Smorest include:
+
+Descriptions: You can add descriptions to resources, methods, and parameters to provide more context about their purpose and usage.
+
+Example values: You can provide example values for parameters and response schemas to illustrate how they should be used and what they should look like.
+
+Validation rules: You can specify validation rules for parameters to ensure that they are of the correct data type, within a certain range, or meet other criteria.
+
+Relationships: You can describe relationships between resources using metadata. For example, you can specify that a resource is related to another resource and provide a link to that resource.
+
+Security requirements: You can specify security requirements for resources and methods using metadata. This can be used to indicate which authentication methods are required to access certain resources or methods.
+
+Flask-Smorest uses OpenAPI 3.0 specifications to define metadata for API resources. This provides a standardized way to describe API resources, making it easier for developers to understand and work with API documentation.
+
+# Flask-Smorest Pagination
+Pagination is a common feature in RESTful APIs that allows clients to retrieve a large number of resources in smaller, more manageable chunks. Flask-Smorest provides built-in support for pagination, making it easy to implement this feature in your API.
+
+To enable pagination in Flask-Smorest, you can use the Page class from the flask_smorest.pagination module. This class takes two arguments: page and page_size, which represent the current page number and the number of items per page, respectively.
+
+Here's an example of how you can use the Page class to implement pagination in your Flask-Smorest API:
+
+python
+Copy code
+from flask import Flask
+from flask_smorest import Api, Blueprint
+from flask_smorest.pagination import PaginationParams, Page
+
+app = Flask(__name__)
+api = Api(app)
+bp = Blueprint("example", __name__, url_prefix="/example")
+api.register_blueprint(bp)
+
+@bp.route("/items")
+@api.paginate(Page)
+def get_items():
+    # Retrieve items from database
+    items = ...
+
+    # Return paginated items
+    return items
+In this example, the get_items() function retrieves a list of items from a database and returns them to the client. The @api.paginate(Page) decorator is used to enable pagination for this route, and the Page class is passed as an argument to the decorator.
+
+Clients can request a specific page and page size by adding the page and page_size query parameters to the request URL. For example, a client can retrieve the first 10 items by sending a GET request to /example/items?page=1&page_size=10.
+
+Flask-Smorest also provides a PaginationParams class that can be used to customize the pagination parameters, such as the maximum page size and the default page size. You can pass an instance of this class to the @api.paginate() decorator to customize the pagination behavior.
 

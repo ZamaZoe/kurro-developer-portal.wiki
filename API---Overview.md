@@ -360,3 +360,23 @@ References
 3. "Primitive Data Types in Flask REST API." DigitalOcean, digitalocean.com/community/tutorials/primitive-data-types-in-flask-rest-api.
 
 
+# Flask API field properties
+In a Flask API, field properties are used to specify the data type and validation rules for the input data received in requests or output data returned in responses.
+
+There are several field properties that can be used in a Flask API:
+
+Required: This property specifies whether the field is required or not. If set to True, the field must be present in the input data.
+
+Default: This property specifies a default value for the field in case it is not present in the input data.
+
+Type: This property specifies the data type of the field. It can be set to a Python built-in type such as str, int, float, or bool.
+
+Validate: This property specifies a validation function that will be called to validate the field's value. The function should return True if the value is valid, or False otherwise.
+
+Choices: This property specifies a list of valid choices for the field's value. If the value is not in the list, a validation error will be raised.
+
+Format: This property specifies the format of the field's value, such as "date" or "datetime". It can be used for input validation or output formatting.
+
+Example: This property specifies an example value for the field, which can be useful for API documentation.
+
+These field properties can be defined using libraries such as Flask-RESTful, Flask-Inputs, or Marshmallow. They help to ensure that the input data received by the API is valid and of the correct type, and that the output data returned by the API is formatted correctly.

@@ -282,3 +282,13 @@ Clients can request a specific page and page size by adding the page and page_si
 
 Flask-Smorest also provides a PaginationParams class that can be used to customize the pagination parameters, such as the maximum page size and the default page size. You can pass an instance of this class to the @api.paginate() decorator to customize the pagination behavior.
 
+# Testing
+: <span style="color:blue">some *blue* text</span>.
+```python
+@bp.route("/items")
+@api.paginate(Page)
+def get_items():
+    # Retrieve items from database
+    items = ...
+```
+: <span style="color:blue">some *blue* text</span>.

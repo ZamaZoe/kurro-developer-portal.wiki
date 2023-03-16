@@ -520,3 +520,38 @@ api.register_blueprint(bp)
 In the above code, the create_example() function attempts to create a new Example object using the input data. If there is an error related to the data integrity, such as a constraint violation, the IntegrityError exception is caught and an expanded message is returned using the abort() function. The expanded message includes a generic message of "Data integrity error" and a details key that includes the specific error message as a string.
 
 Note that when handling data integrity errors, it's important to use the appropriate HTTP status code. In this case, a 400 Bad Request status code is used to indicate that the request was malformed or invalid. Additionally, we are also rolling back the database session to ensure that no partial changes are left in the database after the error is caught.
+
+# query.get_or_404
+query.get_or_404 is a method in Flask's SQLAlchemy extension that retrieves a single row from a database table based on its primary key. If the row exists, it returns the row. If the row does not exist, it raises a 404 error.
+
+Here is an example usage:
+
+python
+Copy code
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///example.db'
+db = SQLAlchemy(app)
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(50), nullable=False)
+
+@app.route('/users/<int:user_id>')
+def get_user(user_id):
+    user = User.query.get_or_404(user_id)
+    return f"User {user.name} found with ID {user.id}"
+In the example above, when a user visits the URL /users/1, the get_user function retrieves the user with ID 1 from the User table using query.get_or_404. If the user exists, it returns a message containing the user's name and ID. If the user does not exist, it raises a 404 error.
+
+# Flask-Smorest Idempotent Requests
+Flask-Smorest is an extension for Flask that provides a convenient way to create RESTful APIs. It offers many features to streamline the process of defining API endpoints, such as automatic request parsing and response serialization.
+
+Idempotent requests are HTTP requests that can be safely repeated without changing the server state. These requests are typically GET, PUT, and DELETE requests. The server should respond with the same response each time the request is repeated.
+
+Flask-Smorest does not specifically handle idempotent requests, but it does provide features to help ensure that your API endpoints are designed to be idempotent. For example, you can use Flask-Smorest's built-in schema validation to ensure that requests contain all the required fields, which can help prevent accidental changes to the server state.
+
+Additionally, you can use Flask-Smorest's built-in support for OpenAPI documentation to clearly document which API endpoints are idempotent and which are not. This can help developers using your API understand which endpoints can be safely repeated without causing unintended side effects.
+
+In summary, Flask-Smorest does not offer specific functionality for handling idempotent requests, but it does provide features that can help ensure that your API endpoints are designed to be idempotent and can be safely repeated without causing unintended side effects.

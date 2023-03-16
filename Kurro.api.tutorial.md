@@ -626,3 +626,156 @@ previous_page | integer
 next_page | integer
 
 
+
+# Flask-Smorest API Pagination
+Flask-Smorest provides built-in support for API pagination, making it easy to implement pagination for your API endpoints.
+
+To enable pagination, you can use the paginate decorator provided by Flask-Smorest. This decorator takes two arguments:
+
+page_argument_name: The name of the query parameter used to specify the current page. The default value is 'page'.
+page_size_argument_name: The name of the query parameter used to specify the number of items per page. The default value is 'page_size'.
+Here is an example of how to use the paginate decorator:
+
+python
+Copy code
+from flask_smorest import Api, Blueprint, paginate
+
+bp = Blueprint('users', 'users')
+
+@bp.route('/users')
+@paginate(page_argument_name='page_number', page_size_argument_name='page_size')
+def get_users():
+    # Get the current page and page size from the query parameters
+    page = request.args.get('page_number', 1, type=int)
+    page_size = request.args.get('page_size', 10, type=int)
+
+    # Query the database for the users on the current page
+    users = User.query.paginate(page, page_size)
+
+    # Return the paginated results
+    return users.items
+In this example, we define a route for getting a list of users, and we use the paginate decorator to enable pagination. We also specify custom names for the page and page size query parameters.
+
+Inside the view function, we get the current page and page size from the query parameters using the request.args.get method. We then query the database for the users on the current page using the paginate method provided by SQLAlchemy.
+
+Finally, we return the items attribute of the users object, which contains the users on the current page.
+
+With this setup, clients can make requests to the /users endpoint with optional query parameters page_number and page_size, and receive a paginated response containing the appropriate users.
+
+
+
+# Flask-Smorest, SQLAlchemy and pagination
+Flask-Smorest is an extension for Flask that simplifies the creation of RESTful APIs. SQLAlchemy is a Python ORM (Object-Relational Mapping) library that provides a high-level interface for interacting with databases. Pagination is the process of breaking up a large set of data into smaller chunks, or pages, to make it more manageable.
+
+To implement pagination with Flask-Smorest and SQLAlchemy, you can use the paginate method provided by SQLAlchemy. This method takes two arguments: the page number and the number of items per page.
+
+Here is an example code snippet:
+
+python
+Copy code
+```python
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_smorest import Api, Blueprint
+from sqlalchemy.orm import load_only
+
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'your-database-uri'
+db = SQLAlchemy(app)
+api = Api(app)
+
+bp = Blueprint(
+    'your-endpoint', __name__,
+    url_prefix='/your-endpoint'
+)
+
+class YourModel(db.Model):
+    __tablename__ = 'your_table'
+
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String)
+    # add more columns as needed
+
+@bp.route('/')
+class YourEndpoint(MethodView):
+    @api.response(200, 'Success')
+    @api.paginate(page=1, per_page=10)
+    def get(self):
+        query = YourModel.query.options(load_only('id', 'name')) # select only id and name
+        return query
+```
+In the example above, we define a Flask-Smorest blueprint for our endpoint and define our model YourModel. We then define a GET method for our endpoint, which uses the api.paginate decorator to enable pagination. We use the load_only method from SQLAlchemy to select only the columns we need, which can improve performance.
+
+To test the pagination, you can make a GET request to /your-endpoint?page=1&per_page=10. This will return the first 10 items from the query. To get the next page, you can make a GET request to /your-endpoint?page=2&per_page=10, and so on.
+
+
+Flask-Smorest, app.config and pagination
+Flask-Smorest is an extension for Flask that simplifies the creation of RESTful APIs. app.config is a Flask application instance attribute that allows you to store configuration variables for your Flask app. Pagination is the process of breaking up a large set of data into smaller chunks, or pages, to make it more manageable.
+
+To implement pagination with Flask-Smorest, you can use the @api.paginate decorator provided by Flask-Smorest. This decorator takes two arguments: page and per_page, which determine the current page number and the number of items per page, respectively. You can also use the app.config attribute to store configuration variables for pagination, such as the default number of items per page.
+
+Here's an example code snippet that demonstrates how to use the @api.paginate decorator and app.config to implement pagination in your Flask-Smorest API:
+
+python
+Copy code
+from flask import Flask
+from flask_smorest import Api
+
+app = Flask(__name__)
+app.config['API_TITLE'] = 'My Awesome API'
+app.config['API_VERSION'] = '1.0.0'
+app.config['DEFAULT_PER_PAGE'] = 10
+api = Api(app)
+
+@api.route('/my-endpoint')
+class MyEndpoint:
+    @api.paginate(page=1, per_page=app.config['DEFAULT_PER_PAGE'])
+    def get(self):
+        # Query your data here
+        data = [
+            {'id': 1, 'name': 'John'},
+            {'id': 2, 'name': 'Jane'},
+            {'id': 3, 'name': 'Bob'},
+            {'id': 4, 'name': 'Alice'},
+            # add more data as needed
+        ]
+        
+        # Calculate the total number of pages
+        total_pages = len(data) // app.config['DEFAULT_PER_PAGE'] + 1
+        
+        # Return the paginated data along with metadata
+        return {
+            'data': data,
+            'page': 1,
+            'per_page': app.config['DEFAULT_PER_PAGE'],
+            'total_pages': total_pages
+        }
+In this example, we define a Flask-Smorest API endpoint using the @api.route decorator. We then use the @api.paginate decorator to enable pagination for the GET method. We pass the page argument to set the current page number to 1, and we pass the per_page argument to set the number of items per page to the default value stored in app.config['DEFAULT_PER_PAGE'].
+
+In the GET method, we query our data and store it in the data variable. We then calculate the total number of pages based on the length of the data and the default number of items per page. Finally, we return the paginated data along with metadata about the pagination, such as the current page number, the number of items per page, and the total number of pages.
+
+Flask application instance
+In Flask, the Flask class represents a Flask application. When you create a new Flask application, you create an instance of the Flask class, which can be used to define routes, handle requests, and manage the application's configuration.
+
+Here's an example of how to create a Flask application instance:
+
+python
+Copy code
+from flask import Flask
+
+app = Flask(__name__)
+In this example, we create a new Flask application instance and assign it to the app variable. The __name__ argument is used to determine the application's name and is typically set to the name of the module in which the Flask application is defined.
+
+Once you have created a Flask application instance, you can define routes and views using the @app.route decorator. For example, to define a route that returns a simple "Hello, World!" message, you can use the following code:
+
+python
+Copy code
+@app.route('/')
+def hello():
+    return 'Hello, World!'
+This code defines a route for the root URL ("/") of the application and maps it to a function named hello(). When a user visits the root URL of the application, Flask calls the hello() function and returns its output ("Hello, World!").
+
+You can also use the app instance to manage the application's configuration using the app.config attribute. For example, to set the application's secret key, you can use the following code:
+
+
+

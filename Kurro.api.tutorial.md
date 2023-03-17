@@ -754,7 +754,7 @@ In this example, we define a Flask-Smorest API endpoint using the @api.route dec
 
 In the GET method, we query our data and store it in the data variable. We then calculate the total number of pages based on the length of the data and the default number of items per page. Finally, we return the paginated data along with metadata about the pagination, such as the current page number, the number of items per page, and the total number of pages.
 
-Flask application instance
+# Flask application instance
 In Flask, the Flask class represents a Flask application. When you create a new Flask application, you create an instance of the Flask class, which can be used to define routes, handle requests, and manage the application's configuration.
 
 Here's an example of how to create a Flask application instance:
@@ -778,7 +778,9 @@ This code defines a route for the root URL ("/") of the application and maps it 
 You can also use the app instance to manage the application's configuration using the app.config attribute. For example, to set the application's secret key, you can use the following code:
 
 
-# Flask-Smorest is a Flask extension that helps you quickly build REST APIs with Flask and Flask-SQLAlchemy. It is designed to make it easier to document and test your APIs with Swagger UI, and also includes built-in support for pagination.
+# Flask-Smorest is a Flask extension that helps you quickly build REST APIs with Flask and Flask-SQLAlchemy. 
+
+is designed to make it easier to document and test your APIs with Swagger UI, and also includes built-in support for pagination.
 
 Here are the steps to implement pagination with Flask-Smorest, SQLAlchemy, and Swagger UI:
 
@@ -835,3 +837,102 @@ class MyModelResource:
         page = request.args.get('page', default=1, type=int)
         per_page = request.args.get('per_page', default=10, type=int)
 
+# Flask-Smorest with SQLAlchemy, swagger-ui and pagination
+Flask-Smorest is a Flask extension that provides a simple and efficient way to document and test your RESTful APIs using the OpenAPI specification. SQLAlchemy is a Python library that provides a way to interact with SQL databases using Python. swagger-ui is a user-friendly interface that allows developers to easily explore and test APIs. Pagination is a technique used to split large amounts of data into smaller, more manageable chunks.
+
+To use Flask-Smorest with SQLAlchemy, swagger-ui and pagination, you can follow these steps:
+
+Install the required packages:
+
+Copy code
+pip install flask-smorest SQLAlchemy
+Additionally, you will also need to install the following packages for pagination and swagger-ui:
+
+Copy code
+pip install flask-paginate flask-swagger-ui
+Initialize your Flask app and SQLAlchemy instance:
+
+python
+Copy code
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_paginate import Pagination
+from flask_smorest import Api
+
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'your_database_uri_here'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+db = SQLAlchemy(app)
+pagination = Pagination(app, db)
+api = Api(app)
+Create your SQLAlchemy models:
+
+scss
+Copy code
+class User(db.Model):
+    __tablename__ = 'users'
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(50))
+    email = db.Column(db.String(120))
+
+    def __repr__(self):
+        return f'<User {self.name}>'
+Create a schema using Flask-Smorest:
+
+javascript
+Copy code
+from marshmallow import Schema, fields
+
+class UserSchema(Schema):
+    id = fields.Integer()
+    name = fields.String()
+    email = fields.String()
+Define your API endpoints using Flask-Smorest:
+
+python
+Copy code
+from flask_smorest import Blueprint
+
+users_bp = Blueprint('users', 'users', url_prefix='/users')
+
+@users_bp.route('')
+class Users(Resource):
+    @users_bp.arguments(UserSchema(many=True))
+    @users_bp.paginate(PageSchema())
+    def get(self, args, pagination_parameters):
+        query = User.query
+        page = pagination_parameters.page
+        per_page = pagination_parameters.page_size
+        return pagination.paginate(query, page=page, per_page=per_page)
+
+    @users_bp.arguments(UserSchema)
+    def post(self, args):
+        user = User(**args)
+        db.session.add(user)
+        db.session.commit()
+        return {'id': user.id}, 201
+Add swagger-ui to your Flask app:
+
+python
+Copy code
+from flask_swagger_ui import get_swaggerui_blueprint
+
+SWAGGER_URL = '/api/docs'
+API_URL = '/openapi.json'
+
+swaggerui_blueprint = get_swaggerui_blueprint(
+    SWAGGER_URL,
+    API_URL,
+    config={
+        'app_name': "My App"
+    }
+)
+
+app.register_blueprint(swaggerui_blueprint, url_prefix=SWAGGER_URL)
+Finally, run your Flask app:
+
+markdown
+Copy code
+if __name__ == '__main__':
+    app.run()
+This example demonstrates how to use Flask-Smorest with SQLAlchemy, pagination, and swagger-ui to create a simple API for managing users. You can customize this example to fit your specific use case.

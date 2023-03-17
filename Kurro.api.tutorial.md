@@ -778,4 +778,60 @@ This code defines a route for the root URL ("/") of the application and maps it 
 You can also use the app instance to manage the application's configuration using the app.config attribute. For example, to set the application's secret key, you can use the following code:
 
 
+# Flask-Smorest is a Flask extension that helps you quickly build REST APIs with Flask and Flask-SQLAlchemy. It is designed to make it easier to document and test your APIs with Swagger UI, and also includes built-in support for pagination.
+
+Here are the steps to implement pagination with Flask-Smorest, SQLAlchemy, and Swagger UI:
+
+Define your SQLAlchemy model and database connection as you normally would with Flask-SQLAlchemy.
+
+Define a schema for your model using flask_marshmallow, which is included with Flask-Smorest.
+
+Use the Page class from flask_smorest.pagination to handle pagination, and create a method that returns paginated data from the database.
+
+Define a GET route for your endpoint using the @smorest.route() decorator from Flask-Smorest, and use the PageSchema from flask_smorest.pagination to define the schema for the paginated response.
+
+Register your endpoint with Swagger UI using the @smorest.as_schema() decorator.
+
+Here is an example implementation of pagination with Flask-Smorest, SQLAlchemy, and Swagger UI:
+
+python
+Copy code
+from flask import Flask
+from flask_smorest import Api, Blueprint
+from flask_sqlalchemy import SQLAlchemy
+from flask_marshmallow import Marshmallow
+from flask_smorest.pagination import Page, PageSchema
+
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://user:password@localhost/mydatabase'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
+ma = Marshmallow(app)
+api = Api(app)
+
+# Define the SQLAlchemy model
+class MyModel(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(50))
+
+# Define the schema for the model
+class MyModelSchema(ma.SQLAlchemyAutoSchema):
+    class Meta:
+        model = MyModel
+
+# Define the pagination schema
+class MyModelPageSchema(PageSchema):
+    data = ma.Nested(MyModelSchema, many=True)
+
+# Define the endpoint
+bp = Blueprint('api', __name__, url_prefix='/api')
+@api.register_blueprint(bp)
+class MyModelResource:
+    @smorest.route('/', methods=['GET'])
+    @smorest.pagination(Page=MyModelPageSchema)
+    @smorest.as_schema(MyModelPageSchema)
+    def get(self):
+        page = request.args.get('page', default=1, type=int)
+        per_page = request.args.get('per_page', default=10, type=int)
 

@@ -25,10 +25,10 @@ This tutorial teaches developers with intermediate skills how to quickly and eff
 * Optimize performance of your REST APIs using task queues and background workers
 
 ## Tutorial Outline
-This tutorial will guide you in creating simple, intermediate, and advanced REST APIs including authentication, deployments, databases, and much more. It follows an incrementally and sequential structure; yet independent, allowing you to start with any section you like.
+This tutorial will guide you in creating simple, intermediate, and advanced REST APIs; It follows an incrementally and sequential structure; yet independent, allowing you to start with any section you like.
 
 ### Here's the tutorial outline: 
-1. Simple REST API
+1. Build a simple REST API
 This part will teach you how to build a basic API and run it using Docker
 2. Add Flask-Smorest Extension to help build flask easily. 
 3. Migrate the project to SQL Alchemy Database.

@@ -5,24 +5,33 @@ Welcome to Kurro Stores REST API with Flask and Python Tutorial.
 This tutorial teaches developers with intermediate skills how to quickly and efficiently build professional REST (Representational State Transfer) APIs with **Flask**, **Docker**, **Flask-Smorest**, and **Flask-SQLAlchemy**. 
 
 # Prerequisite
-Before you begin this tutorial, you must meet the following minimum requirements
-* Basic programming experience in any programming language. 
-* Basic understanding of Python
-1. Take the Python Tutorial, if you are confident of your Python skills,you can skip this section and startt working on your first REST API. 
-   #### Here's the link to the [Python Refresher](https://ladivinefreelancewriters.wordpress.com/python-programming-tutorial/) 
-2. 
-* Install Python 3.10 
-* Install IDE such as VS Code
-* Install Client App, Postman or Insomnia
+### Before you begin this tutorial, you must meet the following minimum requirements:
+* Python or any basic programming experience in any programming language. 
+* Absolute beginners may wish to take the beginner python tutorial provided in this site [Python Tutorial - with CheetSheets](https://ladivinefreelancewriters.wordpress.com/python-programming-tutorial/), then transition to this tutorial afterward.
+* This tutorial uses completely free software packages; you are not required to purchase any subscriptions for paying customers.  
+
+# Who this course is for:
+* Students wanting to extend the capabilities of mobile and web applications by using server-side technologies.
+* Software developers looking to expand their skill-set by learning to develop professional grade REST APIs.
+* Those seeking to learn Python while specifically catering to web services.
+
+# What you’ll learn
+* Connect web or mobile applications to databases and servers via REST APIs
+* Create secure and reliable REST APIs which include authentication, deployments, and database migrations
+* Understand the different layers of a web server and how web applications interact with each other
+* Handle seamless user authentication with advanced features like token refresh
+* Handle log-outs and prevent abuse in your REST APIs with JWT blacklisting
+* Develop professional-grade REST APIs with expert instruction
+* Optimize performance of your REST APIs using task queues and background workers
 
 # Tutorial Outline
-This tutorial will guide you in creating simple, intermediate, and advanced REST APIs including authentication, deployments, databases, and much more. It  follows an incrementally and sequential structure; yet it's indepedent, allowing you to start with any section you like.
+This tutorial will guide you in creating simple, intermediate, and advanced REST APIs including authentication, deployments, databases, and much more. It follows an incrementally and sequential structure; yet independent, allowing you to start with any section you like.
 
 ### Here's the tutorial outline: 
 1. Simple REST API
 This part will teach you how to build a basic API and run it using Docker
 2. Add Flask-Smorest Extension to help build flask easily. 
-3. Move the project to SQL Alchemy Database.
+3. Migrate the project to SQL Alchemy Database.
 4. Add User Authentication with Flask JWT-Extended.
 5. Test the API using Postman/ Insomnia clients.
 6. Produce Documentation using Swagger UI.
@@ -30,8 +39,8 @@ This part will teach you how to build a basic API and run it using Docker
 8. Share Your Code using GitHub.
 9. Deploy the API to the live network using Render.com
 
-# Definations
-Before we dive into this tuttorial, let us get an understanding of what is a REST, Flask, Flask-Smorest API
+# Definitions
+Before we dive into this tutorial, let us get an understanding of what is a REST, Flask, Flask-Smorest API
 
 # What is REST API
 A REST (Representational State Transfer) API (Application Programming Interface) is a type of web API that uses HTTP requests to perform data operations and exchange data between client and server. It is a set of rules and principles for building web services that allow communication between different systems over the internet. REST APIs are designed to be simple and efficient, making use of HTTP methods like GET, POST, PUT, and DELETE to interact with resources (data entities) represented by URIs (Uniform Resource Identifiers).

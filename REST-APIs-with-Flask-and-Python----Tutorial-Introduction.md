@@ -2,12 +2,36 @@
 
 Welcome to Kurro Stores REST API with Flask and Python Tutorial.
 
-This tutorial teaches developers with intermediate skills how to quickly and efficiently build professional REST (Representational State Transfer) APIs using **Flask**, **PostgreSQL**, and **Docker**. 
+This tutorial teaches developers with intermediate skills how to quickly and efficiently build professional REST (Representational State Transfer) APIs with **Flask**, **Docker**, **Flask-Smorest**, and **Flask-SQLAlchemy**. 
 
 # Prerequisite
-* Understanding of Python, **Beginner Level**
-* Understanding of IDE tools
-* Understanding of Postman or Insomnia
+Before you begin this tutorial, you must meet the following minimum requirements
+* Basic programming experience in any programming language. 
+* Basic understanding of Python
+1. Take the Python Tutorial, if you are confident of your Python skills,you can skip this section and startt working on your first REST API. 
+   #### Here's the link to the [Python Refresher](https://ladivinefreelancewriters.wordpress.com/python-programming-tutorial/) 
+2. 
+* Install Python 3.10 
+* Install IDE such as VS Code
+* Install Client App, Postman or Insomnia
+
+# Tutorial Outline
+This tutorial will guide you in creating simple, intermediate, and advanced REST APIs including authentication, deployments, databases, and much more. It  follows an incrementally and sequential structure; yet it's indepedent, allowing you to start with any section you like.
+
+### Here's the tutorial outline: 
+1. Simple REST API
+This part will teach you how to build a basic API and run it using Docker
+2. Add Flask-Smorest Extension to help build flask easily. 
+3. Move the project to SQL Alchemy Database.
+4. Add User Authentication with Flask JWT-Extended.
+5. Test the API using Postman/ Insomnia clients.
+6. Produce Documentation using Swagger UI.
+7. Perform Database Migration - to prepare for the API Deployment
+8. Share Your Code using GitHub.
+9. Deploy the API to the live network using Render.com
+
+# Definations
+Before we dive into this tuttorial, let us get an understanding of what is a REST, Flask, Flask-Smorest API
 
 # What is REST API
 A REST (Representational State Transfer) API (Application Programming Interface) is a type of web API that uses HTTP requests to perform data operations and exchange data between client and server. It is a set of rules and principles for building web services that allow communication between different systems over the internet. REST APIs are designed to be simple and efficient, making use of HTTP methods like GET, POST, PUT, and DELETE to interact with resources (data entities) represented by URIs (Uniform Resource Identifiers).
@@ -23,22 +47,9 @@ To interact with the Flask Stores REST API, users can send HTTP requests to spec
 
 *Example, Kurro Flask Stores REST API is an e-commerce website that allow customers to browse and purchase products. The API would provide endpoints for retrieving product information, adding items to a shopping cart, and checking out, among other operations. Other applications could also use the API to perform tasks such as inventory management or order tracking.*
 
-# Tutorial Outline
-This tutorial allows developers to build the REST API incrementally following the sequential steps listed below: 
-1. Simple REST API
-This part will teach you how to build a basic API and run it using Docker
-2. Add Flask-Smorest Extension to help build flask easily. 
-3. Move the project to SQL Alchemy Database.
-4. Add User Authentication with Flask JWT-Extended.
-5. Test the API using Postman/ Insomnia clients.
-6. Produce Documentation using Swagger UI.
-7. Perform Database Migration - to prepare for the API Deployment
-8. Share Your Code using GitHub.
-9. Deploy the API to the live network using Render.com
-
 **Note: make these steps clickable**
 
-
+####  To get you set up, follow this link [Getting Set Up](https://github.com/ZamaZoe/curro-stores-API-Reference/wiki/Curro-Midrand-API-Reference)
 
 
 
